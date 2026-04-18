@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIMT Stream Ultimate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Manrope:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#050505;
+      --bg-soft:#0d0d0d;
+      --panel:#111111;
+      --panel-2:#181818;
+      --text:#f5f5f5;
+      --muted:#b8b8b8;
+      --faint:#7c7c7c;
+      --red:#e50914;
+      --red-dark:#9f0810;
+      --border:rgba(255,255,255,.10);
+      --glass:rgba(255,255,255,.04);
+      --radius:22px;
+      --radius-lg:30px;
+      --shadow:0 20px 60px rgba(0,0,0,.55);
+      --content:1240px;
+      --font-body:'Manrope',sans-serif;
+      --font-display:'Cinzel',serif;
+      --font-impact:'Bebas Neue',sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:var(--font-body);
+      color:var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(229,9,20,.18), transparent 25%),
+        radial-gradient(circle at 85% 20%, rgba(229,9,20,.12), transparent 20%),
+        linear-gradient(180deg, #070707, #030303 60%, #000 100%);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background-image:
+        linear-gradient(rgba(229,9,20,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(229,9,20,.045) 1px, transparent 1px);
+      background-size:34px 34px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.55), transparent 90%);
+      pointer-events:none;
+      z-index:-1;
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    button{font:inherit;cursor:pointer}
+    .skip-link{position:absolute;left:16px;top:-48px;background:var(--red);color:#fff;padding:10px 14px;border-radius:10px;z-index:40}
+    .skip-link:focus{top:16px}
+    .container{width:min(calc(100% - 28px),var(--content));margin:0 auto}
+    .site-header{
+      position:fixed;inset:0 0 auto 0;z-index:30;
+      background:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.45), transparent);
+    }
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:84px}
+    .brand{display:flex;align-items:center;gap:.85rem}
+    .brand-logo{
+      width:54px;height:54px;border-radius:16px;overflow:hidden;background:#120203;border:1px solid rgba(229,9,20,.4);
+      box-shadow:0 12px 24px rgba(229,9,20,.18), inset 0 0 0 1px rgba(255,255,255,.06);
+      display:grid;place-items:center;
+    }
+    .brand-logo img{width:100%;height:100%;object-fit:cover}
+    .brand-text strong{display:block;font-family:var(--font-impact);font-size:1.45rem;letter-spacing:.08em;color:var(--red)}
+    .brand-text span{display:block;font-size:.86rem;color:var(--muted)}
+    nav ul{list-style:none;display:flex;gap:1.15rem;padding:0;margin:0}
+    nav a{font-size:.95rem;color:#eee}
+    nav a:hover{color:var(--red)}
+    .nav-actions{display:flex;align-items:center;gap:.8rem}
+    .pill,.btn-red{
+      min-height:46px;padding:.85rem 1.1rem;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem
+    }
+    .pill{border:1px solid var(--border);background:rgba(255,255,255,.05)}
+    .btn-red{background:var(--red);color:#fff;font-weight:800;box-shadow:0 12px 24px rgba(229,9,20,.26)}
+    .btn-red:hover{background:var(--red-dark)}
+    .menu-toggle{display:none}
+    .hero{
+      min-height:100vh;position:relative;display:grid;align-items:end;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.68) 40%, rgba(0,0,0,.42) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.9)),
+        url('https://media.collegedekho.com/media/img/institute/crawled_images/1R3A8578.jpg') center/cover no-repeat;
+    }
+    .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:200px;background:linear-gradient(180deg,transparent,#050505 72%)}
+    .hero-inner{position:relative;z-index:1;padding:8rem 0 5rem;display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .8rem;border-radius:999px;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.3);font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .title-stack h1{margin:1rem 0 0;font-family:var(--font-impact);font-size:clamp(3.4rem,9vw,7.8rem);line-height:.9;letter-spacing:.03em;text-transform:uppercase;max-width:8ch;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+    .title-stack h1 span{display:block;font-family:var(--font-display);font-size:.38em;color:#fff;letter-spacing:.08em;margin-bottom:.3rem}
+    .subtitle{margin-top:1rem;max-width:60ch;color:#e0e0e0;font-size:clamp(1rem,1.4vw,1.08rem)}
+    .hero-actions,.hero-meta,.tag-row{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.3rem}
+    .meta-chip,.tag{padding:.7rem .95rem;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.06);font-size:.9rem}
+    .hero-visual{position:relative;min-height:540px}
+    .floating-panel,.tech-orb,.circuit-card,.image-stack .stack-card,.glass{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);box-shadow:var(--shadow)}
+    .floating-panel{position:absolute;border-radius:24px;padding:1rem;backdrop-filter:blur(12px)}
+    .panel-main{right:0;top:28px;width:min(100%,420px);animation:float 6s ease-in-out infinite}
+    .panel-side{left:10px;bottom:26px;width:230px;animation:float 7s ease-in-out infinite reverse}
+    .tech-orb{position:absolute;border-radius:999px;display:grid;place-items:center;overflow:hidden}
+    .tech-orb::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg, transparent, rgba(229,9,20,.8), transparent 35%, transparent 55%, rgba(229,9,20,.25), transparent);animation:spin 10s linear infinite}
+    .tech-orb::after{content:"";position:absolute;inset:12px;border-radius:inherit;background:#0a0a0a}
+    .tech-orb > svg{position:relative;z-index:1;color:var(--red)}
+    .orb-1{width:110px;height:110px;top:0;left:28px}
+    .orb-2{width:84px;height:84px;right:36px;bottom:140px}
+    .circuit-card{position:absolute;left:72px;top:170px;width:220px;border-radius:22px;padding:1rem;overflow:hidden}
+    .circuit-card svg{width:100%;height:88px;color:var(--red)}
+    .section{padding:2.8rem 0}
+    .section-header{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+    .section-title{font-size:clamp(1.65rem,2.5vw,2.45rem);font-weight:800}
+    .section-sub{color:var(--muted);max-width:62ch}
+    .carousel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:1rem;overflow-x:auto;padding-bottom:.4rem;scroll-snap-type:x mandatory}
+    .carousel::-webkit-scrollbar{height:8px}.carousel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:999px}
+    .show-card{position:relative;min-height:370px;border-radius:24px;overflow:hidden;scroll-snap-align:start;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);transition:transform .35s ease,border-color .35s ease}
+    .show-card:hover{transform:translateY(-8px) scale(1.02);border-color:rgba(229,9,20,.45)}
+    .show-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .show-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(229,9,20,.08), rgba(0,0,0,.92))}
+    .show-content{position:absolute;inset:auto 0 0 0;padding:1.1rem}
+    .rank{position:absolute;right:14px;top:8px;font-family:var(--font-impact);font-size:4.8rem;line-height:.85;color:rgba(255,255,255,.15)}
+    .show-title{margin:0;font-family:var(--font-display);font-size:1.3rem}
+    .show-desc{margin-top:.55rem;color:#e0e0e0;font-size:.92rem}
+    .image-stack{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+    .stack-card{position:relative;border-radius:26px;overflow:hidden;min-height:360px}
+    .stack-card img{width:100%;height:100%;object-fit:cover}
+    .stack-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(229,9,20,.05), rgba(0,0,0,.85))}
+    .stack-copy{position:absolute;inset:auto 0 0 0;padding:1rem;z-index:1}
+    .info-grid,.placement-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:1rem}
+    .glass{border-radius:26px;padding:1.3rem;backdrop-filter:blur(14px)}
+    .timeline{display:grid;gap:.9rem;margin-top:1.2rem}
+    .timeline .item{display:grid;grid-template-columns:92px 1fr;gap:.85rem;padding-bottom:.9rem;border-bottom:1px solid rgba(255,255,255,.08)}
+    .timeline .item:last-child{border-bottom:none;padding-bottom:0}
+    .year{color:var(--red);font-weight:800}
+    .stats-grid,.placement-kpis,.branch-grid{display:grid;gap:1rem}
+    .stats-grid{grid-template-columns:repeat(4,1fr)}
+    .placement-kpis{grid-template-columns:repeat(3,1fr);margin-top:1rem}
+    .branch-grid{grid-template-columns:repeat(5,1fr);margin-top:1rem}
+    .stat strong,.kpi-value,.branch-card strong{display:block;font-family:var(--font-impact);line-height:.9}
+    .stat strong{font-size:clamp(2rem,4vw,3.4rem);color:var(--red)}
+    .kpi{position:relative;overflow:hidden}.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--red),transparent)}
+    .kpi-value{font-size:clamp(2.2rem,5vw,4.8rem);color:#fff}.kpi-label{color:#fff;font-size:.84rem;text-transform:uppercase;letter-spacing:.08em}.mini-note{color:var(--faint);font-size:.88rem;margin-top:.55rem}
+    .branch-card{text-align:center;padding:1rem;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08)}
+    .branch-card strong{font-size:2.4rem;color:var(--red)}
+    .meter{height:9px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:.8rem}
+    .meter>span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--red),#ff534f);transition:width 1.6s cubic-bezier(.16,1,.3,1)}
+    .highlight-list,.contact-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.8rem}
+    .highlight-list li,.contact-list li{display:flex;gap:.75rem;align-items:start;color:var(--muted)}
+    .tick{width:24px;height:24px;border-radius:999px;background:rgba(229,9,20,.16);display:grid;place-items:center;color:var(--red);flex:0 0 auto}
+    .cta-banner{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem;align-items:center;background:linear-gradient(90deg, rgba(229,9,20,.16), rgba(255,255,255,.03));border:1px solid rgba(229,9,20,.24);border-radius:30px;padding:1.5rem}
+    .footer{padding:2rem 0 3rem;color:var(--faint)}
+    .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(255,255,255,.08);padding:.9rem 0;background:rgba(255,255,255,.02)}
+    .marquee-track{display:inline-flex;gap:2rem;animation:marquee 22s linear infinite;font-family:var(--font-impact);font-size:1.25rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.76)}
+    .reveal{opacity:0;transform:translateY(24px) scale(.98);transition:.8s ease}.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @media (max-width:980px){
+      .hero-inner,.info-grid,.placement-hero,.cta-banner,.image-stack{grid-template-columns:1fr}
+      .stats-grid,.placement-kpis{grid-template-columns:repeat(2,1fr)}
+      .branch-grid{grid-template-columns:repeat(3,1fr)}
+      nav{display:none;position:fixed;left:14px;right:14px;top:78px;background:rgba(16,16,16,.96);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:1rem}
+      nav.open{display:block} nav ul{flex-direction:column}
+      .menu-toggle{display:inline-flex}.nav-actions .btn-red{display:none}
+      .hero-visual{min-height:480px}
+    }
+    @media (max-width:680px){
+      .stats-grid,.placement-kpis,.branch-grid{grid-template-columns:1fr}
+      .section-header{flex-direction:column;align-items:start}
+      .hero{min-height:auto}.hero-inner{padding-top:7.7rem}
+      .title-stack h1{max-width:6.2ch}
+      .pill,.btn-red{width:100%}.hero-actions{flex-direction:column}
+      .floating-panel,.panel-side,.circuit-card{position:relative;inset:auto;width:100%;margin-top:1rem}
+      .orb-1,.orb-2{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee-track,.panel-main,.panel-side,.tech-orb::before{animation:none}.show-card{transition:none}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="AIMT Stream home">
+        <span class="brand-logo">
+          <img src="https://www.aimt.edu.in/wp-content/uploads/2025/09/ambalika-logo.png" alt="AIMT logo" width="54" height="54" loading="eager">
+        </span>
+        <span class="brand-text">
+          <strong>AIMT</strong>
+          <span>Lucknow • Netflix Edition</span>
+        </span>
+      </a>
+      <nav id="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Campus</a></li>
+          <li><a href="#courses">Programs</a></li>
+          <li><a href="#placement">Placement</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="pill menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+        <a href="#contact" class="btn-red">Apply Now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="title-stack reveal visible">
+          <span class="badge">Premier engineering and management institute</span>
+          <h1><span>Ambalika Institute of Management & Technology</span>AIMT Lucknow</h1>
+          <p class="subtitle">AIMT presents itself as a premier institution in Lucknow focused on engineering and management education, academic excellence, state-of-the-art facilities, experiential learning, and strong industry preparation. </p>
+          <div class="hero-meta">
+            <span class="meta-chip">Established 2008 </span>
+            <span class="meta-chip">Mohanlalganj, Lucknow </span>
+            <span class="meta-chip">Approved by AICTE </span>
+            <span class="meta-chip">Affiliated with AKTU & BTE </span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-red" href="#courses">Explore Programs</a>
+            <a class="pill" href="#placement">Placement Story</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="tech-orb orb-1">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="7"/></svg>
+          </div>
+          <div class="tech-orb orb-2">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M7 4v16M17 4v16M4 17h16"/></svg>
+          </div>
+          <div class="floating-panel panel-main">
+            <img src="https://media.collegedekho.com/media/img/institute/crawled_images/1R3A8578.jpg" alt="AIMT main campus building" width="420" height="260" loading="lazy" style="border-radius:18px;object-fit:cover;height:260px;width:100%;">
+            <div class="tag-row">
+              <span class="tag">Main Building</span>
+              <span class="tag">Campus View</span>
+              <span class="tag">Lucknow</span>
+            </div>
+          </div>
+          <div class="circuit-card">
+            <div class="badge">Tech motion</div>
+            <svg viewBox="0 0 220 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 44H55L75 24H118L138 44H210" stroke="currentColor" stroke-width="2"/>
+              <circle cx="10" cy="44" r="5" fill="currentColor"/>
+              <circle cx="75" cy="24" r="5" fill="currentColor"/>
+              <circle cx="138" cy="44" r="5" fill="currentColor"/>
+              <circle cx="210" cy="44" r="5" fill="currentColor"/>
+              <path d="M55 44V18H95" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+              <path d="M138 44V68H180" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+            </svg>
+            <p class="show-desc">Cinematic motion cues inspired by tech circuits, robotics, and digital systems.</p>
+          </div>
+          <div class="floating-panel panel-side">
+            <div class="badge">At a glance</div>
+            <p class="show-desc">The official site highlights 3,000 students, a 200-acre campus, and 190 faculty members. </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Engineering</span><span>Management</span><span>Robotics</span><span>Computer Lab</span><span>Library</span><span>Innovation</span><span>Placement</span><span>Technology</span><span>Campus Life</span>
+        <span>Engineering</span><span>Management</span><span>Robotics</span><span>Computer Lab</span><span>Library</span><span>Innovation</span><span>Placement</span><span>Technology</span><span>Campus Life</span>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="container info-grid">
+        <div class="glass reveal">
+          <div class="badge">About AIMT</div>
+          <h2 class="section-title" style="margin-top:.8rem;">Built for innovation, practical learning, and career growth</h2>
+          <p class="section-sub">The official website says AIMT aims to shape leaders, innovators, and problem-solvers through academic excellence, cutting-edge research, and experiential learning, supported by distinguished faculty and strong industry collaborations. </p>
+          <div class="timeline">
+            <div class="item"><div class="year">2008</div><div>AIMT was established in 2008 as a private engineering and management college in Mohanlalganj, Lucknow. </div></div>
+            <div class="item"><div class="year">Scale</div><div>The official site highlights 3,000 students, a 200-acre lush green campus, and 190 highly qualified faculty members. </div></div>
+            <div class="item"><div class="year">Tech</div><div>AIMT promotes IT-enabled classrooms, digitized library systems, laboratories, workshops, and a robotics lab for applied learning. </div></div>
+          </div>
+        </div>
+        <div class="stats-grid reveal">
+          <article class="glass stat"><strong>3000</strong><span>Students highlighted on the official site. </span></article>
+          <article class="glass stat"><strong>200</strong><span>Acre campus highlighted on the official site. </span></article>
+          <article class="glass stat"><strong>190</strong><span>Faculty members highlighted on the official site. </span></article>
+          <article class="glass stat"><strong>37030</strong><span>Books reported in the central library collection. </span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="badge">Campus visuals</div>
+            <h2 class="section-title">Photos from online college sources</h2>
+          </div>
+          <p class="section-sub">Online AIMT gallery pages reference the main building, campus view, classroom, computer lab, library, and chemistry lab, so the page is structured to visually showcase those kinds of spaces in a richer way. </p>
+        </div>
+        <div class="image-stack">
+          <article class="stack-card reveal">
+            <img src="https://media.collegedekho.com/media/img/institute/crawled_images/1R3A8578.jpg" alt="Ambalika Institute main building" width="760" height="500" loading="lazy">
+            <div class="stack-copy">
+              <div class="badge">Main building</div>
+              <p class="show-desc">AIMT’s online gallery listings explicitly mention the main building and campus view. </p>
+            </div>
+          </article>
+          <article class="stack-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="Aerial campus view of Ambalika Institute" width="700" height="500" loading="lazy">
+            <div class="stack-copy">
+              <div class="badge">Campus view</div>
+              <p class="show-desc">Gallery and image sources show broader campus views that help the page feel more authentic and attractive. </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="badge">Programs</div>
+            <h2 class="section-title">Academic tracks in streaming-row style</h2>
+          </div>
+          <p class="section-sub">AIMT presents engineering and management as core strengths, while institute profiles also list courses such as B.Tech, MBA, BBA, BCA, and diploma options. </p>
+        </div>
+        <div class="carousel">
+          <article class="show-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="AIMT campus for B.Tech section" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="rank">01</div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Engineering</span><span class="tag">Flagship</span></div>
+              <h3 class="show-title">B.Tech</h3>
+              <p class="show-desc">AIMT positions itself strongly in engineering education, supported by laboratories, workshops, robotics, and computer-focused infrastructure. </p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <img src="https://media.collegedekho.com/media/img/institute/crawled_images/1R3A8578.jpg" alt="AIMT campus for MBA section" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="rank">02</div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Management</span><span class="tag">Flagship</span></div>
+              <h3 class="show-title">MBA</h3>
+              <p class="show-desc">Management is part of the institute’s official identity and appears across AIMT’s descriptions and profile pages. </p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="AIMT campus for BCA and BBA section" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="rank">03</div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">UG</span><span class="tag">Career Ready</span></div>
+              <h3 class="show-title">BCA & BBA</h3>
+              <p class="show-desc">Institute pages and online profiles indicate BCA and BBA as additional undergraduate pathways. </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="facilities">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="badge">Technology spaces</div>
+            <h2 class="section-title">Computer, robotics, and academic facilities</h2>
+          </div>
+          <p class="section-sub">The official site highlights IT-enabled classrooms, a digitized air-conditioned central library, laboratories for multiple engineering disciplines, workshops, and a robotics lab that supports AI and interdisciplinary innovation. </p>
+        </div>
+        <div class="carousel">
+          <article class="show-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="AIMT classroom and campus atmosphere" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">IT-enabled</span></div>
+              <h3 class="show-title">Smart classrooms</h3>
+              <p class="show-desc">AIMT says classrooms are equipped with LCD projectors, OHPs, and sound systems. </p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <img src="https://media.collegedekho.com/media/img/institute/crawled_images/1R3A8578.jpg" alt="AIMT library and academic atmosphere" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Library</span></div>
+              <h3 class="show-title">Digitized library</h3>
+              <p class="show-desc">The central library is described as RFID-enabled, digitized, centrally air conditioned, and stocked with over 37,030 books. </p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="AIMT labs and robotics theme" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Robotics</span><span class="tag">Computer</span></div>
+              <h3 class="show-title">Labs and innovation</h3>
+              <p class="show-desc">The site describes laboratories and robotics facilities as spaces for experimentation, AI exposure, and real-world project work. </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section" id="infra-plus">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="badge">Infrastructure spotlight</div>
+            <h2 class="section-title">Labs, library, classroom, workshop, robotics, and map</h2>
+          </div>
+          <p class="section-sub">AIMT’s official infrastructure pages specifically highlight classrooms, laboratories, workshops, the central library, and robotics facilities, while the official site also provides the Mohanlalganj campus location for map placement.</p>
+        </div>
+        <div class="carousel">
+          <article class="show-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="AIMT laboratories themed image" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Labs</span><span class="tag">Hands-on</span></div>
+              <h3 class="show-title">Laboratories</h3>
+              <p class="show-desc">State-of-the-art labs for practical exposure and real-world application.</p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <img src="https://media.collegedekho.com/media/img/institute/crawled_images/1R3A8578.jpg" alt="AIMT library themed image" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Library</span><span class="tag">Research</span></div>
+              <h3 class="show-title">Central Library</h3>
+              <p class="show-desc">Digitized, air-conditioned, RFID-enabled, and built for strong academic support.</p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="AIMT classroom themed image" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Classroom</span><span class="tag">IT-enabled</span></div>
+              <h3 class="show-title">Smart Classrooms</h3>
+              <p class="show-desc">Modern teaching spaces with projectors, sound systems, and smart learning support.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="carousel" style="margin-top:1rem;">
+          <article class="show-card reveal">
+            <img src="https://media.collegedekho.com/media/img/institute/crawled_images/1R3A8578.jpg" alt="AIMT workshop themed image" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Workshop</span><span class="tag">Practical skill</span></div>
+              <h3 class="show-title">Workshops</h3>
+              <p class="show-desc">Workshop spaces that support experimentation, skills training, and technical practice.</p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <img src="https://images.shiksha.com/mediadata/images/1692855610phpKrb2pL.jpeg" alt="AIMT robotics themed image" width="420" height="370" loading="lazy">
+            <div class="show-overlay"></div>
+            <div class="show-content">
+              <div class="tag-row"><span class="tag">Robotics</span><span class="tag">AI</span></div>
+              <h3 class="show-title">Robotics Lab</h3>
+              <p class="show-desc">A motion-rich robotics section inspired by automation, AI, and advanced technical training.</p>
+            </div>
+          </article>
+          <article class="show-card reveal">
+            <div class="show-overlay" style="background:linear-gradient(180deg, rgba(229,9,20,.18), rgba(0,0,0,.94));"></div>
+            <div style="position:absolute;inset:0;display:grid;place-items:center;padding:1rem;">
+              <iframe title="Map showing AIMT location in Mohanlalganj Lucknow" src="https://www.google.com/maps?q=Ambalika%20Institute%20of%20Management%20and%20Technology%20Lucknow&output=embed" width="100%" height="100%" style="border:0;border-radius:18px;min-height:340px;filter:grayscale(1) contrast(1.1) brightness(.65) sepia(.15) hue-rotate(-20deg);" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="show-content" style="z-index:2;">
+              <div class="tag-row"><span class="tag">Map</span><span class="tag">Location</span></div>
+              <h3 class="show-title">Campus Location</h3>
+              <p class="show-desc">Embedded map in the same dark Netflix-inspired red and black theme.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="placement">
+      <div class="container placement-hero">
+        <div class="glass reveal">
+          <div class="badge">Placement stats</div>
+          <h2 class="section-title" style="margin-top:.8rem;">Animated outcomes in Netflix colors</h2>
+          <p class="section-sub">External placement sources for AIMT report a highest package of 21 LPA, an average package range of 3.5 to 5 LPA, and branch-wise placement percentages for recent batches. </p>
+          <div class="placement-kpis">
+            <article class="glass kpi reveal"><span class="kpi-label">Highest package</span><strong class="kpi-value" data-count="21" data-suffix=" LPA">0</strong><p class="mini-note">Reported by AIMT placement profile sources. </p></article>
+            <article class="glass kpi reveal"><span class="kpi-label">Average package</span><strong class="kpi-value" data-count="5" data-prefix="Up to " data-suffix=" LPA">0</strong><p class="mini-note">Recent external sources show 3.5 to 5 LPA. </p></article>
+            <article class="glass kpi reveal"><span class="kpi-label">Top branch rate</span><strong class="kpi-value" data-count="80" data-suffix="%">0</strong><p class="mini-note">MBA is listed at 80% in recent branch-wise reporting. </p></article>
+          </div>
+        </div>
+        <div class="glass reveal">
+          <div class="badge">Branch-wise performance</div>
+          <h2 class="section-title" style="margin-top:.8rem;">Placement bars with motion</h2>
+          <p class="section-sub">Recent branch-wise reporting lists 74% for CSE, 73% for ME, 55% for CE, 72% for IT, and 80% for MBA. </p>
+          <div class="branch-grid">
+            <article class="branch-card reveal"><span class="kpi-label">CSE</span><strong>74%</strong><div class="meter"><span data-width="74%"></span></div></article>
+            <article class="branch-card reveal"><span class="kpi-label">ME</span><strong>73%</strong><div class="meter"><span data-width="73%"></span></div></article>
+            <article class="branch-card reveal"><span class="kpi-label">CE</span><strong>55%</strong><div class="meter"><span data-width="55%"></span></div></article>
+            <article class="branch-card reveal"><span class="kpi-label">IT</span><strong>72%</strong><div class="meter"><span data-width="72%"></span></div></article>
+            <article class="branch-card reveal"><span class="kpi-label">MBA</span><strong>80%</strong><div class="meter"><span data-width="80%"></span></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container cta-banner reveal">
+        <div>
+          <div class="badge">Get in touch</div>
+          <h2 class="section-title" style="margin-top:.8rem;">Admissions and campus details</h2>
+          <ul class="contact-list">
+            <li><span class="tick">✓</span><span><strong>Campus:</strong> Maurawan Road, Mohanlalganj, Lucknow, Uttar Pradesh 226301. </span></li>
+            <li><span class="tick">✓</span><span><strong>Campus phone:</strong> +91 78804 99924. </span></li>
+            <li><span class="tick">✓</span><span><strong>Email:</strong> admission@ambalika.co.in. </span></li>
+            <li><span class="tick">✓</span><span><strong>Head office:</strong> Ambalika Building, Subhash Marg, near Sudarshan Cinema, Charbagh, Lucknow. </span></li>
+          </ul>
+        </div>
+        <div class="glass">
+          <h3 style="margin:0;font-size:1.4rem;">Design upgrades applied</h3>
+          <p class="section-sub" style="margin-top:.8rem;">This version uses only black, red, and supporting monochrome shades, adds logo usage, online institute photos, cinematic cards, motion-heavy tech visuals, and a stronger computer-and-technology vibe throughout.</p>
+          <div class="hero-actions" style="margin-top:1rem;">
+            <a class="btn-red" href="https://www.aimt.edu.in" target="_blank" rel="noopener noreferrer">Visit Official Site</a>
+            <a class="pill" href="mailto:admission@ambalika.co.in" target="_blank" rel="noopener noreferrer">Email Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">AIMT Stream Ultimate is a custom concept site built from publicly available AIMT information, gallery references, and institute image sources. </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      if (i === 0) return;
+      observer.observe(el);
+    });
+
+    const menuBtn = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    menuBtn?.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    }));
+
+    const animateValue = (el) => {
+      const target = Number(el.dataset.count || 0);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const duration = 1600;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(target * eased);
+        el.textContent = prefix + value + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.dataset.done === 'true') return;
+        el.dataset.done = 'true';
+        animateValue(el);
+        statObserver.unobserve(el);
+      });
+    }, { threshold: 0.45 });
+    document.querySelectorAll('.kpi-value').forEach(el => statObserver.observe(el));
+
+    const meterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const bar = entry.target;
+        bar.style.width = bar.dataset.width || '0%';
+        meterObserver.unobserve(bar);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll('.meter > span').forEach(bar => meterObserver.observe(bar));
+  </script>
+</body>
+</html>
